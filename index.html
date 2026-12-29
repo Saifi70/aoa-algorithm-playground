@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive, beginner-friendly playground for learning searching, sorting, and algorithm complexity.">
+  <title>AOA Algorithm Playground</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">OPEN-SOURCE LEARNING PROJECT</p>
+      <h1>AOA Algorithm Playground</h1>
+      <p class="intro">Explore searching and sorting algorithms, watch each step, and understand their time complexity.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel controls" aria-labelledby="controls-title">
+      <h2 id="controls-title">Try an algorithm</h2>
+      <div class="control-grid">
+        <label>Algorithm
+          <select id="algorithm">
+            <optgroup label="Searching">
+              <option value="linear">Linear search</option>
+              <option value="binary">Binary search</option>
+            </optgroup>
+            <optgroup label="Sorting">
+              <option value="bubble">Bubble sort</option>
+              <option value="selection">Selection sort</option>
+              <option value="insertion">Insertion sort</option>
+              <option value="merge">Merge sort</option>
+              <option value="quick">Quick sort</option>
+            </optgroup>
+          </select>
+        </label>
+        <label>Numbers (comma-separated)
+          <input id="numbers" value="34, 12, 25, 9, 41, 18" inputmode="numeric">
+        </label>
+        <label id="target-label">Search target
+          <input id="target" type="number" value="25">
+        </label>
+      </div>
+      <div class="actions">
+        <button id="run">Run algorithm</button>
+        <button id="random" class="secondary">Random array</button>
+        <button id="reset" class="secondary">Reset</button>
+      </div>
+      <p id="message" class="message" role="status" aria-live="polite">Choose an algorithm and press Run.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="visual-title">
+      <div class="section-heading">
+        <h2 id="visual-title">Visualization</h2>
+        <span id="step-count" class="muted">0 steps</span>
+      </div>
+      <div id="bars" class="bars" aria-label="Array visualization"></div>
+      <div class="legend"><span><i class="key default"></i> Unchecked</span><span><i class="key active"></i> Current</span><span><i class="key done"></i> Sorted / found</span></div>
+      <div class="step-actions">
+        <button id="previous" class="secondary" disabled>Previous step</button>
+        <button id="next" class="secondary" disabled>Next step</button>
+        <button id="play" class="secondary" disabled>Play</button>
+      </div>
+      <p id="explanation" class="explanation">The algorithm's explanation will appear here.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="complexity-title">
+      <h2 id="complexity-title">Complexity reference</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Requirement</th></tr></thead>
+          <tbody>
+            <tr><td>Linear search</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>Any array</td></tr>
+            <tr><td>Binary search</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>Sorted array</td></tr>
+            <tr><td>Bubble sort*</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>None</td></tr>
+            <tr><td>Selection sort</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>None</td></tr>
+            <tr><td>Insertion sort</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>None</td></tr>
+            <tr><td>Merge sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>None</td></tr>
+            <tr><td>Quick sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>None</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">*Bubble sort's O(n) best case assumes an early-exit optimization when no swaps occur.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Learning notes</h2>
+      <p><strong>Time complexity</strong> describes how an algorithm's operation count grows as input size increases. <strong>Space complexity</strong> describes the additional memory it needs.</p>
+      <ul>
+        <li><strong>O(1)</strong> — constant growth</li>
+        <li><strong>O(log n)</strong> — logarithmic growth</li>
+        <li><strong>O(n)</strong> — linear growth</li>
+        <li><strong>O(n log n)</strong> — linearithmic growth</li>
+        <li><strong>O(n²)</strong> — quadratic growth</li>
+      </ul>
+      <p class="footnote">This tool is an educational aid. It illustrates algorithm steps; it is not a benchmark of real execution time.</p>
+    </section>
+  </main>
+  <footer class="wrap footer">Built for learning. Contributions and corrections are welcome.</footer>
+  <script src="src/app.js"></script>
+</body>
+</html>
